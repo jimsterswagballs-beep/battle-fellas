@@ -20,7 +20,7 @@ let S={ach:{},cl:0,coins:750,xp:0,v:2,own:{smart:1},lv:{smart:1,cool:1,sword:1,a
 try{const v=JSON.parse(localStorage.getItem('bf1'));if(v)S=Object.assign(S,v)}catch(e){}
 if(S.v!=2){S.v=2;S.own={smart:1};S.lv={smart:1,cool:1,sword:1};S.coins=Math.max(S.coins|0,750);S.xp=S.xp|0;S.pity=0;S.sp=0}
 if(!S.m8){S.m8=1;if(S.cl>=3)S.cl+=2;const o=S.ach||{},n=Object.assign({},o);['w3','w4','w5','w6'].forEach(k=>delete n[k]);[['w3','w5'],['w4','w6'],['w5','w7'],['w6','w8']].forEach(([a,b])=>{if(o[a])n[b]=1});S.ach=n}
-S.lv=Object.assign({smart:1,cool:1,fblue:1,flaser:1,sword:1,fcrazy:1,fevil:1,armor:1,ftall:1,hammer:1,goober:1,thief:1,et:1,chef:1,robot:1,sorc:1},S.lv);S.seen=S.seen||{smart:1};S.kc=S.kc||{};S.dp=S.dp||{};
+S.lv=Object.assign({smart:1,cool:1,fblue:1,flaser:1,sword:1,fcrazy:1,fevil:1,armor:1,ftall:1,hammer:1,goober:1,thief:1,et:1,chef:1,robot:1,sorc:1},S.lv);S.seen=S.seen||{smart:1};['bbud','bbig','bduo','ekid','fzap','tboss'].forEach(k=>{if(S.own)delete S.own[k];if(S.lv)delete S.lv[k];if(S.ev)delete S.ev[k]});S.lo=(S.lo||[]).filter(k=>!['bbud','bbig','bduo','ekid','fzap','tboss'].includes(k));if(!S.lo.length)S.lo=['smart'];S.pbn=0;S.kc=S.kc||{};S.dp=S.dp||{};
 if(!S.m10){S.m10=1;for(const k in S.ach)if(/^w\d+$/.test(k))delete S.ach[k]}
 S.tre=S.tre||{};S.ev=S.ev||{};if(!S.m11){S.m11=1;let n=0;for(const k of['fblue','fevil'])if(S.own[k]){n++;delete S.own[k];delete S.ev[k]}S.coins+=n*500}S.cu=S.cu||{};S.sr=S.sr||{};S.tk=Object.assign({wr:0,wm:0,cp:0,cc:0,ba:0},S.tk);S.ct=S.ct||'blast';
 const sv=()=>{try{localStorage.setItem('bf1',JSON.stringify(S))}catch(e){}};
@@ -73,11 +73,12 @@ chef:{n:'Chef Guy',cost:160,cd:13,hp:260,dmg:24,spd:24,range:130,ac:2.2,sz:104,k
 et:{n:'ET Person',cost:130,cd:10,hp:170,dmg:2.8,spd:26,range:165,ac:1.7,sz:100,kb:2,bs:6,bg:.085,fr:6,aw:.72,ft:.94},
 thief:{n:'Thief Fella',cost:110,cd:9,hp:200,dmg:11,spd:42,range:56,ac:1.3,sz:112,kb:2,fr:3,aw:.45,ht:.1,cl:46,rich:1,ft:.99},
 robot:{n:'Robot Guy',cost:150,cd:11,hp:420,dmg:15,spd:22,range:118,ac:1.5,sz:140,kb:3,def:.2,oc:.12,ft:.93},
-sorc:{n:'Blindfolded Sorcerer',cost:650,cd:90,hp:850,dmg:80.7,spd:28,range:170,ac:2.13,sz:106,kb:3,hov:12,ft:.97,
- ab:[{n:'LAPSE: BLUE',w:.55,ac:1.5,dmg:12,c:'#4ec3ff'},{n:'REVERSAL: RED',w:.7,ac:1.7,dmg:60,c:'#ff5050'},{n:'HOLLOW: PURPLE',w:2,ac:3.2,dmg:170,c:'#d58bff'}]}});
+sorc:{n:'Blindfolded Sorcerer',cost:650,cd:90,hp:583,dmg:35,spd:28,range:170,ac:2.58,sz:106,kb:3,hov:12,ft:.97,
+ ab:[{n:'LAPSE: BLUE',w:.65,ac:1.8,dmg:5,c:'#4ec3ff'},{n:'REVERSAL: RED',w:.85,ac:2.05,dmg:26,c:'#ff5050'},{n:'HOLLOW: PURPLE',w:2.3,ac:3.9,dmg:74,c:'#d58bff'}]}});
 const n1=v=>v<10?v.toFixed(1):''+(v|0),dpsOf=(d,dm=1)=>d.dmg*dm*(d.bs||1)*(1+(d.crit||0))/d.ac;
 for(const k in U)U[k].hp=Math.round(U[k].hp*.6);
 Object.assign(U.armor,{cost:220});Object.assign(U.fcrazy,{cost:140});
+
 const WK={smart:[1.6,.1,4,0,.04],cool:[2.6,.04,18,.15,.1],blue:[2.4,.07,9,0,.05],nice:[2,.13,6,0,.04],tall:[1,.05,3,0,.05],sword:[3,.05,10,.2,.08],evil:[1.8,.1,5,.05,.07],armor:[1.4,.05,4,.08,.04],insane:[4.5,.14,10,.1,.08],gunguy:[2,.06,6,0,.05],allef:[3.4,.12,12,.05,.1],emo:[1.7,.06,5,.08,.05],fella:[2,.1,7,0,.06],longboy:[1.3,.12,14,.04,.08],speedy:[4.2,.05,16,.18,.1],grunkle:[1.2,.06,4,0,.06],frog:[1.1,.05,28,.1,.12],rnb:[1.4,.04,10,0,.07],hammer:[1.5,.07,6,.04,.06],goober:[2.4,.09,10,.06,.08],chef:[1.7,.07,6,0,.05],et:[2.6,.1,9,0,.07],thief:[3.4,.1,12,.12,.09],robot:[1.5,.04,4,0,.04],sorc:[1.3,.03,12,0,.03]};
 for(const k of['gunguy','speedy','grunkle','rnb','goober','allef','emo','fella'])IM[k+'_hit']=IM[k+'_regular'];IM.chef_charge2=IM.chef_charge;IM.chef_attack=IM.chef_regular;
 const TRE=[['Lucky Clover','wm',25,'Wallet +25'],['Blue Gem','hp',.03,'Fella HP +3%'],['Rusty Gear','wr',.5,'Income +0.5/s'],['Party Hat','dmg',.03,'Fella damage +3%'],['Moss Charm','hp',.03,'Fella HP +3%'],['Ice Crystal','ba',.05,'Base HP +5%'],['Giant Tooth','dmg',.03,'Fella damage +3%'],['Magma Core','cn',2,'Cannon charge -2s'],['Star Shard','cp',.05,'Cannon power +5%'],['Fella Crown','wr',.5,'Income +0.5/s']];
@@ -138,11 +139,11 @@ const AC=[['first','First Blood','Defeat your first enemy'],['k50','Fella Fighte
 let TS=[];function ach(id){if(pv)return;if(S.ach[id])return;S.ach[id]=1;const a=AC.find(q=>q[0]==id);if(!a)return;TS.push({s:a[1],d:a[2],t:0});snd(660,.15,'triangle',.06,1320);sv();if(id!='all'&&AC.filter(q=>S.ach[q[0]]).length==AC.length-1)ach('all')}
 let scr='intro',sd=0,units=[],PJ=[],P=[],FT=[],money,wl,cannon,cd,B,bt,nx,cn,hurt,beam=0,res=0,sh=0,fl=0,paused=0,spd=1,ui=[],bk=0,tc=0;
 let wv=[],bst=0,bat=0,ban=0,evd=[],sx=null;const BAT=.7,wave=a=>({k:a[0],t:a[1],i:a[2],n:a[3]});
-let hs=0,zm=0,itm=0,ss=0,gm={t:0,ph:0},DT=0,bx=0,MC=500,sq=[],DB={},bcol='blast',lsel=0,uk=0,hk=null,ps='intro',fd=0,lback='title';const FEL=['smart','cool','flaser','hammer','sword','fcrazy','armor','goober','ftall','thief','et','chef','robot','sorc'],PVL=FEL.slice(),PK=['1','2','3','4','5','6','7','8','9','0','q','e','r','t'],pp=o=>P.push(Object.assign({vx:0,vy:0,g:0},o)),wm=l=>200+l*150+40*(S.tk.wm|0)+tre('wm'),wr=l=>5+l*3+(S.tk.wr|0)+tre('wr'),wc=l=>l*70,CTv=()=>$.max(30,60-4*(S.tk.cc|0)-tre('cn'));
+let hs=0,zm=0,itm=0,ss=0,gm={t:0,ph:0},DT=0,bx=0,MC=500,sq=[],DB={},bcol='blast',lsel=0,uk=0,hk=null,ps='intro',fd=0,lback='title';const FEL=['smart','cool','flaser','hammer','sword','fcrazy','armor','goober','ftall','thief','et','chef','robot','sorc'],EXC=[],ALLF=FEL.concat(EXC),PVL=FEL.slice(),PK=['1','2','3','4','5','6','7','8','9','0','q','e','r','t'],pp=o=>P.push(Object.assign({vx:0,vy:0,g:0},o)),wm=l=>200+l*150+40*(S.tk.wm|0)+tre('wm'),wr=l=>5+l*3+(S.tk.wr|0)+tre('wr'),wc=l=>l*70,CTv=()=>$.max(30,60-4*(S.tk.cc|0)-tre('cn'));
 if(!Array.isArray(S.lo))S.lo=FEL.filter(k=>S.own[k]).slice(0,6);S.lo=S.lo.filter(k=>S.own[k]&&FEL.includes(k)).slice(0,6);if(!S.lo.length)S.lo=['smart'];
 function mk(t,f,x){const d=U[t],[hm,dm]=pv?[1,1]:f?fm(t):[ST[sd].m,ST[sd].m];return{t,f,x,hp:d.hp*hm,max:d.hp*hm,dm,ev:!!(!pv&&f&&S.ev[t]),kbl:d.kb,st:'walk',tm:0,ph:R(0,3),y:0,z:R(-16,26),lp:1,hd:0,ai:0,dead:0,dt:0}}
 let pv=null;const TW=[mk('smart',1,100),mk('cool',1,-160),mk('sword',1,-420),mk('blue',0,1100),mk('nice',0,1350),mk('evil',0,1650)];
-function start(i){sd=i;const s=ST[i];units=[];PJ=[];P=[];FT=[];sq=[];DB={};money=60;wl=1;cannon=0;cd={};FEL.forEach(k=>cd[k]=0);const bh=$.round((2600+i*260)*(1+.12*(S.tk.ba|0)+tre('ba')));B=[{x:95,hp:bh,max:bh,f:1,fl:0,bi:0},{x:865,hp:s.hp,max:s.hp,f:0,fl:0,bi:0}];bt=0;wv=s.sp.map(wave);evd=[];sx=null;bst=0;bat=0;ban=0;hurt=0;beam=0;res=0;scr='play';sh=0;paused=0;bk=0;bx=0;S.st.p++;if(S.st.p>=5)ach('five');if(S.st.p>=25)ach('bat25');ft(W/2,150,'STAGE '+(i+1)+' - '+s.n,'#fff',38);FT[0].l=2.2;if(S.st.p<=3){ft(W/2,240,'Tap a fella to deploy it. Fire the cannon when it is charged!','#fff',18);FT[FT.length-1].l=4.5}sv()}
+function start(i){sd=i;const s=ST[i];units=[];PJ=[];P=[];FT=[];sq=[];DB={};money=60;wl=1;cannon=0;cd={};ALLF.forEach(k=>cd[k]=0);const bh=$.round((2600+i*260)*(1+.12*(S.tk.ba|0)+tre('ba')));B=[{x:95,hp:bh,max:bh,f:1,fl:0,bi:0},{x:865,hp:s.hp,max:s.hp,f:0,fl:0,bi:0}];bt=0;wv=s.sp.map(wave);evd=[];sx=null;bst=0;bat=0;ban=0;hurt=0;beam=0;res=0;scr='play';sh=0;paused=0;bk=0;bx=0;S.st.p++;if(S.st.p>=5)ach('five');if(S.st.p>=25)ach('bat25');ft(W/2,150,'STAGE '+(i+1)+' - '+s.n,'#fff',38);FT[0].l=2.2;if(S.st.p<=3){ft(W/2,240,'Tap a fella to deploy it. Fire the cannon when it is charged!','#fff',18);FT[FT.length-1].l=4.5}sv()}
 function spawn(t,f){const u=mk(t,f,f?128:832);units.push(u);if(!f&&IEN.includes(t)&&!S.seen[t]){S.seen[t]=1;TS.push({s:'Index Updated!',d:U[t].n+' added to the Index',t:0,i:'📖'});sv()}fx(u.x,G+u.z,1,'#fff',0,.3,1,0,'o');if(!f&&t=='rnb'){pp({t:'w',x:u.x,y:G+8,l:.5,m:.5,r:90,c:'#ff8a8a'});fx(u.x,G,10,'rgba(210,200,180,.8)',200,.6,5,-40,'d')}if(!f&&t=='frog')fx(u.x,G,8,'#b8f070',200,.5,4,200)}
 function warn(){sx=null;bst=1;bat=bt+1.6;ban=3.2;hs=.35;sh=14;for(let i=0;i<4;i++)setTimeout(()=>snd(i%2?330:220,.35,'sawtooth',.09,i%2?220:330),i*350)}
 function bossIn(){bst=2;const s=ST[sd];s.boss.forEach((k,i)=>i?sq.push({t:bt+i*4,k}):spawn(k,0));wv=wv.concat(s.post.map(a=>wave([a[0],bt+a[1],a[2],a[3]])));blast()}
@@ -212,7 +213,7 @@ function askReset(){rs={n:1,t:0};scr='reset';snd(400,.3,'triangle',.06,200)}
 function keep(){relief=3;scr='set';snd(523,.4,'triangle',.07,1046)}
 // the "why would you do that" window; opened on finger/mouse release so popup blockers allow it
 let guilt=0;
-function guiltTrip(){guilt=0;const body='<h1 style="font-size:clamp(28px,6vw,56px);margin:24px">why would you do that</h1><div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:14px;max-width:760px">'+FEL.filter(q=>S.own[q]).map(q=>'<img alt="" src="'+IM[sk(q)+'_regular'].src+'" style="width:130px;height:130px;object-fit:contain;filter:brightness(0) invert(1)">').join('')+'</div>';
+function guiltTrip(){guilt=0;const body='<h1 style="font-size:clamp(28px,6vw,56px);margin:24px">why would you do that</h1><div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:14px;max-width:760px">'+ALLF.filter(q=>S.own[q]).map(q=>'<img alt="" src="'+IM[sk(q)+'_regular'].src+'" style="width:130px;height:130px;object-fit:contain;filter:brightness(0) invert(1)">').join('')+'</div>';
 const css='background:#000;color:#fff;font-family:sans-serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center';
 const w=window.open('','_blank','popup,width=820,height=600');
 if(w){w.document.write('<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><title>why would you do that</title><body style="margin:0;min-height:100vh;'+css+'">'+body+'</body>');w.document.close()}
@@ -565,6 +566,28 @@ const CAPS=['#ff5d5d','#ffd93b','#4ec3ff','#7dff8a','#c77dff'];
 const RAR={r:{n:'RARE',c:'#4ec3ff',x:300},s:{n:'SUPER RARE',c:'#ffd93b',x:700},u:{n:'UBER SUPER RARE',c:'#ff4fd8',x:1600}};
 const UR={smart:'r',cool:'r',flaser:'r',hammer:'r',sword:'s',fcrazy:'s',armor:'s',goober:'s',ftall:'u',thief:'r',et:'r',chef:'s',robot:'s',sorc:'u'};
 const RK={r:0,s:1,u:2};
+const GB=[
+{n:'CLASSIC CREW',t:'\u2605 CLASSIC CREW \u2605',c1:'#d63a82',c2:'#ff7fb8',gl:'#ff7ac8',ex:[],pool:['smart','cool','flaser','hammer','sword','armor','ftall'],sh:'CLASSIC',d:'The original fellas. Where it all began.'},
+{n:'MISFIT MAYHEM',t:'\u2605 MISFIT MAYHEM \u2605',c1:'#2a8f6b',c2:'#7fe0b8',gl:'#4ee0a0',ex:[],pool:['thief','et','chef','goober','fcrazy','robot','sorc'],sh:'MISFIT',d:'The odd ones out: pickpockets, chefs and wizards.'}];
+const GFR={r:.3,s:.35,u:.5},GPITY=30,RSH={r:'RARE',s:'SUPER',u:'UBER'};ALLF.length=0;GB.forEach(g=>g.pool.forEach(k=>ALLF.push(k)));
+function gLay(cols,cw,ch,x0,y0,hh,gp){const pos={},hd=[];let y=y0;GB.forEach(g=>{hd.push([g.n,x0,y,g.gl]);y+=hh;g.pool.forEach((k,j)=>pos[k]=[x0+(j%cols)*cw,y+((j/cols)|0)*ch]);y+=Math.ceil(g.pool.length/cols)*ch+gp});return{pos,hd}}
+let gbi=0;const gB=()=>GB[gbi]||GB[0];
+// Banner art: set GB[i].img to a URL / data URI to use your own picture instead of the generated one
+const GBA={};
+function gbArt(i){const g=GB[i];if(g.img){if(!g._im){g._im=new Image();g._im.src=g.img}if(g._im.complete&&g._im.naturalWidth)return g._im}
+if(GBA[i])return GBA[i];const ks=g.pool;if(!ks.every(k=>IM[sk(k)+'_regular']&&IM[sk(k)+'_regular'].complete))return null;
+const w=120,h=180,c=document.createElement('canvas');c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);
+x.beginPath();x.roundRect(0,0,w,h,14);x.clip();
+let gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,g.c2);gr.addColorStop(.55,g.c1);gr.addColorStop(1,'#14102a');x.fillStyle=gr;x.fillRect(0,0,w,h);
+x.save();x.translate(w/2,78);x.fillStyle='rgba(255,255,255,.16)';for(let n=0;n<14;n++){x.rotate(6.2832/14);x.beginPath();x.moveTo(0,0);x.lineTo(-14,-190);x.lineTo(14,-190);x.fill()}x.restore();
+const gl=x.createRadialGradient(w/2,78,4,w/2,78,70);gl.addColorStop(0,'rgba(255,255,255,.6)');gl.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gl;x.fillRect(0,0,w,h);
+for(let n=0;n<16;n++){x.fillStyle='rgba(255,255,255,'+(.3+.5*((n*37)%10)/10)+')';x.beginPath();x.arc((n*53)%w,(n*71)%h,1+(n%3)*.7,0,6.3);x.fill()}
+const row=(r,y,sz)=>{const L=ks.filter(k=>UR[k]==r);L.forEach((k,j)=>{const cx=w*(j+1)/(L.length+1);x.drawImage(IM[sk(k)+'_regular'],cx-sz/2,y-sz/2,sz,sz)})};
+row('r',152,40);row('s',118,58);row('u',72,104);
+x.fillStyle='rgba(20,16,42,.82)';x.fillRect(0,0,w,24);x.fillStyle=g.gl;x.fillRect(0,24,w,3);
+x.font='900 15px "Trebuchet MS",Verdana,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=4;x.strokeStyle='#14102a';x.strokeText(g.sh,w/2,13);x.fillStyle='#fff';x.fillText(g.sh,w/2,13);
+x.fillStyle='rgba(20,16,42,.85)';x.fillRect(0,h-16,w,16);x.font='900 10px "Trebuchet MS",Verdana,sans-serif';x.fillStyle='#ffd93b';x.fillText('BANNER',w/2,h-8);
+return GBA[i]=c}
 const rcol=(r,t)=>r=='u'?`hsl(${(t*240)%360},100%,62%)`:RAR[r].c;
 const oddsW=lk=>({r:60-4*lk,s:32+2.5*lk,u:8+1.5*lk});
 const wpick=a=>{let t=a.reduce((x,q)=>x+q[1],0)*$.random();for(const q of a){t-=q[1];if(t<=0)return q[0]}return a[a.length-1][0]};
@@ -574,9 +597,13 @@ function pullOne(lk){
 // rolled live at the moment a capsule is cracked open - nothing is decided in advance
 const tr=!tuRep&&S.tut==13&&!S.tnk,w=oddsW(lk),x=$.random()*100;let r=x<w.r?'r':x<w.r+w.s?'s':'u';
 if(r=='r'&&(S.pity|0)>=9)r='s';
-const k=wpick(FEL.filter(q=>UR[q]==r&&(!tr||!S.own[q])).map(q=>[q,S.own[q]?1:4]));if(tr)S.tnk=k;
+const gi=tr?0:(S.pbn|0),gb=GB[gi]||GB[0],bpm=S.bp=S.bp||{};let k=null;
+if(gb.ex.length){if((bpm[gi]|0)>=GPITY-1)r='u';const ex=gb.ex.filter(q=>UR[q]==r);if(ex.length&&($.random()<GFR[r]||(r=='u'&&(bpm[gi]|0)>=GPITY-1)))k=ex[$.random()*ex.length|0]}
+if(!k)k=wpick(gb.pool.filter(q=>UR[q]==r&&(!tr||!S.own[q])).map(q=>[q,S.own[q]?1:4]));if(tr)S.tnk=k;
+if(gb.ex.length){bpm[gi]=(r=='u'&&EXC.includes(k))?0:(bpm[gi]|0)+1;ach('banner')}
 S.pity=r=='r'?(S.pity|0)+1:0;if(r=='u')ach('uber');
 const y=$.random(),bn=y<.04?2:y<.18?1:0,nw=!S.own[k];let xg=0,cg=0;
+if(EXC.includes(k)){ach('excl');if(nw&&EXC.every(q=>q==k||S.own[q]))ach('exall')}
 if(nw){S.own[k]=1;if(!S.lv[k])S.lv[k]=1;if(k=='sword')ach('own');if(S.lo.length<6&&!tr)S.lo.push(k);if(FEL.every(q=>S.own[q]))ach('col');if(['thief','et','chef','robot','sorc'].every(q=>S.own[q]))ach('newall');if(bn){cg=bn==2?500:150;S.coins+=cg}}
 else{xg=$.round(RAR[r].x*(bn==2?3:bn==1?1.5:1));S.xp+=xg}
 return{k,r,nw,bn,xg,cg};
@@ -600,17 +627,17 @@ if(hit){fx(520+gm.c*400,273,perf?30:16,perf?'#7dff8a':'#ffd93b',320,.7,5,250);sn
 function gfinish(){
 const n=gm.n,cost=gcost(n),lk=gm.lk;
 if(S.coins<cost){snd(120,.2,'sawtooth');gm={t:0,ph:0};return}
-S.coins-=cost;S.pend=n;S.plk=lk;S.sp=(S.sp|0)+n;ach('gacha');if(S.sp>=10)ach('spin10');sv();
+S.coins-=cost;S.pend=n;S.plk=lk;S.pbn=gbi;S.sp=(S.sp|0)+n;ach('gacha');if(S.sp>=10)ach('spin10');sv();
 gm={t:0,ph:2,n,res:Array(n).fill(null),op:[],cc:Array.from({length:n},()=>CAPS[$.random()*5|0]),best:'r',lk,L:n==10?[1.4,2.9,3.6,3.9]:[1.3,2.4,3.1,3.4],rv:[]};
 snd(300,.6,'sawtooth',.05,700);
 }
-function gresume(){const n=S.pend|0;if(n<1)return;gm={t:0,ph:3,n,res:Array(n).fill(null),op:[],cc:Array.from({length:n},()=>CAPS[$.random()*5|0]),best:'r',lk:S.plk||0,rv:[],fx:0}}
+function gresume(){const n=S.pend|0;if(n<1)return;gbi=S.pbn|0;gm={t:0,ph:3,n,res:Array(n).fill(null),op:[],cc:Array.from({length:n},()=>CAPS[$.random()*5|0]),best:'r',lk:S.plk||0,rv:[],fx:0}}
 function cap(x,y,r,c,o,rot=0){X.save();X.translate(x,y);X.rotate(rot);X.lineWidth=4;X.strokeStyle='#1b1b2f';X.fillStyle='#fff';X.beginPath();X.arc(0,o*r,r,0,3.1416);X.fill();X.stroke();X.fillStyle=c;X.beginPath();X.arc(0,-o*r,r,3.1416,6.2832);X.fill();X.stroke();X.fillStyle='rgba(255,255,255,.6)';X.beginPath();X.arc(-r*.4,-r*.45-o*r,r*.2,0,6.3);X.fill();X.restore()}
 function mach(cx,cy,s,t,a={}){
 const sp=a.sp||.5;
 X.save();X.translate(cx,cy);X.scale(s,s);
 if(a.gl){X.globalAlpha=.45;X.fillStyle=a.gl;X.beginPath();X.arc(0,0,185,0,6.3);X.fill();X.globalAlpha=1}
-rr(-135,105,270,175,32,'#d63a82','#1b1b2f',6);rr(-122,113,244,24,12,'#ff7fb8');
+rr(-135,105,270,175,32,gB().c1,'#1b1b2f',6);rr(-122,113,244,24,12,gB().c2);
 rr(-70,-170,140,40,14,'#ffd93b','#1b1b2f',5);
 X.beginPath();X.arc(0,0,134,0,6.3);X.fillStyle='#d9f3ff';X.fill();
 X.save();X.beginPath();X.arc(0,0,130,0,6.3);X.clip();
@@ -620,7 +647,7 @@ X.restore();
 X.lineWidth=7;X.strokeStyle='#1b1b2f';X.beginPath();X.arc(0,0,134,0,6.3);X.stroke();
 X.fillStyle='rgba(255,255,255,.5)';X.beginPath();X.ellipse(-62,-66,30,14,-.7,0,6.3);X.fill();
 for(let i=0;i<16;i++){const q=i/16*6.283,on=(i+(t*(sp>2?16:3)|0))%2,bx=$.cos(q)*152,by=$.sin(q)*152;X.fillStyle=on?'#fff6a0':'#b8861a';X.beginPath();X.arc(bx,by,6,0,6.3);X.fill();if(on){X.globalAlpha=.35;X.beginPath();X.arc(bx,by,12,0,6.3);X.fill();X.globalAlpha=1}}
-rr(-105,150,210,34,10,'#1b1b2f');tt('★ FELLA MACHINE ★',0,168,17,'#ffd93b');
+rr(-105,150,210,34,10,'#1b1b2f');tt(gB().t,0,168,gB().t.length>17?15:17,'#ffd93b');
 X.save();X.translate(-70,225);X.beginPath();X.arc(0,0,30,0,6.3);X.fillStyle='#ffd93b';X.fill();X.lineWidth=5;X.strokeStyle='#1b1b2f';X.stroke();X.rotate(a.cr!==undefined?a.cr:$.sin(t*1.5)*.25);rr(-5,-26,10,52,5,'#1b1b2f');X.beginPath();X.arc(0,-26,9,0,6.3);X.fillStyle='#ff5d5d';X.fill();X.stroke();X.restore();
 rr(-20,222,110,46,12,'#222','#1b1b2f',4);rr(-10,232,90,26,8,'#0a0a14');
 X.restore();
@@ -634,20 +661,31 @@ if(p==0)gMenu(t);else if(p==1)gMini(t,e);else if(p==2)gPull(t,e);else gRes(t,e);
 vig();
 }
 let gtab=0;function gMenu(t){
+const glk=S.tut!==99&&S.tut>=13;if(glk)gbi=0;const gb=gB();
 hdr(58);tt('FELLA MACHINE',W/2,30,36,'#ffd93b');coinsHUD();btn(20,10,110,40,'BACK',()=>scr='title','#e05d5d',20);
-mach(280,252,.92,t,{sp:.5});for(let i=0;i<18;i++){const a=t*.4+i*1.7,sv2=.5+.5*$.sin(t*3+i*5);X.globalAlpha=sv2*.85;X.fillStyle=i%3?'#fff6a0':'#bfe6ff';spk(280+$.cos(a*1.3+i)*215,252+$.sin(a+i*2.1)*195,2+sv2*3)}X.globalAlpha=1;
+mach(318,252,.92,t,{sp:.5,gl:gb.gl});
+tt('CHOOSE A BANNER',72,67,11,'#ffd93b');GB.forEach((g2,i)=>{const bx=12,by=76+i*196,bw=120,bh=180,sel=i==gbi,hv=mx>=bx&&mx<=bx+bw&&my>=by&&my<=by+bh,art=gbArt(i);
+rr(bx,by+5,bw,bh,14,'rgba(0,0,0,.38)');if(art)X.drawImage(art,bx,by+(hv&&!sel&&!glk?-3:0),bw,bh);else rr(bx,by,bw,bh,14,g2.c1);
+if(!sel){X.fillStyle='rgba(10,8,30,.45)';X.beginPath();X.roundRect(bx,by,bw,bh,14);X.fill()}
+X.lineWidth=sel?6:4;X.strokeStyle=sel?'#ffd93b':'#1b1b2f';X.beginPath();X.roundRect(bx,by,bw,bh,14);X.stroke();
+if(sel){X.lineWidth=2;X.strokeStyle=g2.gl;X.beginPath();X.roundRect(bx+4,by+4,bw-8,bh-8,11);X.stroke()}
+ui.push([bx,by,bw,bh,()=>{if(!glk){gbi=i;snd(520,.08,'square',.04,780)}else snd(120,.08,'sawtooth')}])});for(let i=0;i<18;i++){const a=t*.4+i*1.7,sv2=.5+.5*$.sin(t*3+i*5);X.globalAlpha=sv2*.85;X.fillStyle=i%3?'#fff6a0':'#bfe6ff';spk(318+$.cos(a*1.3+i)*190,252+$.sin(a+i*2.1)*195,2+sv2*3)}X.globalAlpha=1;
 btn(560,62,186,32,'SPIN',()=>{gtab=0},gtab?'#7a7f99':'#e8458f',18);btn(754,62,186,32,'COLLECTION',()=>{gtab=1},gtab?'#e8458f':'#7a7f99',18);
-if(gtab){const own=FEL.filter(k=>S.own[k]).length;rr(560,100,380,388,16,'rgba(30,22,60,.92)','#1b1b2f',4);tt('FELLAS COLLECTED  '+own+'/'+FEL.length,750,120,18,'#ffd93b');
-FEL.forEach((k,i)=>{const x=570+(i%4)*92,y=136+(i/4|0)*84,o=S.own[k];rr(x,y,86,80,10,'rgba(20,14,40,.85)',rcol(UR[k],t),3);X.globalAlpha=o?1:.3;X.drawImage(IM[sk(k)+'_regular'],x+15,y+2,56,56);X.globalAlpha=1;if(o){tt(U[k].n,x+43,y+62,U[k].n.length>12?9:11);tt('Lv'+S.lv[k]+(S.ev[k]?' \u2605':''),x+43,y+74,10,'#ffd93b')}else tt('?',x+43,y+34,30)});
+if(gtab){const own=ALLF.filter(k=>S.own[k]).length;rr(560,100,380,388,16,'rgba(30,22,60,.92)','#1b1b2f',4);tt('FELLAS COLLECTED  '+own+'/'+ALLF.length,750,120,18,'#ffd93b');
+const CL=gLay(5,74,66,570,132,18,4);CL.hd.forEach(([n,x,y,c])=>tt(n,x,y+8,13,c,'left'));
+ALLF.forEach(k=>{const[x,y]=CL.pos[k],o=S.own[k];rr(x,y,70,62,10,'rgba(20,14,40,.85)',rcol(UR[k],t),3);X.globalAlpha=o?1:.3;X.drawImage(IM[sk(k)+'_regular'],x+16,y+1,38,38);X.globalAlpha=1;if(o){tt(U[k].n,x+35,y+45,U[k].n.length>10?8:9);tt('Lv'+S.lv[k]+(S.ev[k]?' \u2605':''),x+35,y+56,9,'#ffd93b')}else tt('?',x+35,y+26,24)});
 ['r','s','u'].forEach((r,i)=>tt(RAR[r].n,640+i*110,476,11,rcol(r,t)));
 return}
-rr(560,100,380,196,16,'rgba(30,22,60,.92)','#1b1b2f',4);tt('RARITY ODDS',750,120,18,'#ffd93b');
+rr(560,100,380,196,16,'rgba(30,22,60,.92)',gb.gl,4);
+tt(gb.n,750,120,gb.n.length>16?16:19,gb.gl);
 const w=oddsW(0);
-['r','s','u'].forEach((r,i)=>{const y=138+i*50;rr(576,y,348,42,10,'rgba(0,0,0,.4)');rr(576,y,$.max(24,348*w[r]/75),42,10,rcol(r,t),'#1b1b2f',3);tt(RAR[r].n,590,y+21,16,'#fff','left');tt(w[r]+'%',912,y+21,18,'#fff','right')});
-tt('Mini-game luck boosts Super & Uber odds!',750,286,12,'#bfe6ff');
+['r','s','u'].forEach((r,i)=>{const y=152+i*32;rr(576,y,348,27,9,'rgba(0,0,0,.4)');rr(576,y,$.max(24,348*w[r]/75),27,9,rcol(r,t),'#1b1b2f',3);tt(RAR[r].n,590,y+14,13,'#fff','left');tt(w[r]+'%',912,y+14,13,'#fff','right')});
+tt(gb.d,750,262,12,'#fff');tt('Mini-game luck boosts Super & Uber odds!',750,282,12,'#bfe6ff');
 const c1=S.coins>=gcost(1),c10=S.coins>=gcost(10);
 if((S.pend|0)>0)btn(560,314,380,66,'OPEN '+S.pend+' CAPSULE'+(S.pend>1?'S':'')+'!',gresume,'#e8458f',26);else{btn(560,314,180,66,'1x SPIN',()=>gstart(1),c1?'#4ec36b':'#7a7f99',26);btn(760,314,180,66,'10x SPIN',()=>gstart(10),c10?'#ff9a30':'#7a7f99',26)}
 if((S.pend|0)>0)tt('Unopened capsules are waiting for you!',750,398,16,'#ffd93b');else{tt(gcost(1)+' coins',650,398,16,c1?'#ffd93b':'#ff8a8a');tt(gcost(10)+' coins (10% off)',850,398,16,c10?'#ffd93b':'#ff8a8a')}
+rr(560,408,380,68,14,'rgba(30,22,60,.92)',gb.gl,3);tt('FELLAS IN THIS BANNER',750,418,12,'#ffd93b');
+gb.pool.forEach((k,i)=>{const x=566+i*46;rr(x,426,44,46,8,'rgba(0,0,0,.35)',rcol(UR[k],t),2);X.globalAlpha=S.own[k]?1:.6;X.drawImage(IM[sk(k)+'_regular'],x+2,428,40,40);X.globalAlpha=1});
 tt('Every capsule is rolled live when you crack it open!',750,492,13,'#bfe6ff');tt('Duplicates = XP (300 / 700 / 1600) with a chance of BONUS & JACKPOT!',750,508,12,'#bfe6ff');
 tt((S.pity|0)>=9?'Next capsule is Super Rare or better!':'Super Rare+ guaranteed within '+(10-(S.pity|0))+' capsules',750,523,12,'#fff');rr(640,531,220,6,3,'rgba(0,0,0,.5)');rr(640,531,220*$.min(1,(S.pity|0)/9),6,3,'#ffd93b');
 }
@@ -714,7 +752,7 @@ for(let i=0;i<16;i++){const a=i*.39+t*.3,r=150+(i%4)*30+rq*30;X.globalAlpha=.4+.
 const sc=clamp(r2*3,0,1),sw=sc+$.sin(sc*3.14)*.25;
 X.globalAlpha=sc;rr(W/2-270,34,540,58,16,'#1b1b2f',c,5);tt(RAR[q.r].n+'!',W/2,64,q.r=='u'?34:38,c);X.globalAlpha=1;
 X.save();X.translate(W/2,250);X.scale(sw,sw);X.fillStyle='rgba(255,255,255,.14)';X.beginPath();X.ellipse(0,105,120,20,0,0,6.3);X.fill();X.drawImage(IM[sk(k)+'_regular'],-115,-135,230,230);X.restore();
-tt(U[k].n,W/2,382,36);
+tt(U[k].n,W/2,382,36);if(EXC.includes(k))tt('\u2605 BANNER EXCLUSIVE \u2605',W/2,356,18,$.sin(t*10)>0?'#ffd93b':'#fff');
 tt(q.nw?'NEW FELLA UNLOCKED!':'DUPLICATE!  +'+q.xg+' XP',W/2,422,28,q.nw?'#7dff8a':'#ffd93b');
 if(q.bn)tt((q.bn==2?'★ JACKPOT! ★ ':'BONUS! ')+(q.nw?'+'+q.cg+' coins':'XP x'+(q.bn==2?3:1.5)),W/2,450,22,$.sin(t*12)>0?'#7dff8a':'#fff');
 tt(DS[k]?DS[k].slice(0,70)+(DS[k].length>70?'...':''):'',W/2,478,13,'#cfd8ff');
@@ -737,7 +775,7 @@ if(f>.5&&!gm.rv[i]){gm.rv[i]=1;fx(cx,cy,q.r=='u'?40:q.r=='s'?24:12,c,q.r=='u'?52
 if(f<1)all=false;
 const sx2=f<.5?1-f*2:(f-.5)*2;X.scale($.max(.02,sx2),1);
 if(f<.5){rr(-78,-102,156,204,16,'#2b2f6a','#1b1b2f',5);tt('?',0,0,70,'#8f9bff')}
-else{rr(-78,-102,156,204,16,'#2b2f4a',c,q.r=='u'?7:5);tt(RAR[q.r].n,0,-84,q.r=='u'?11:14,c);X.drawImage(IM[sk(q.k)+'_regular'],-56,-72,112,112);tt(U[q.k].n,0,58,15);if(q.nw){rr(-40,66,80,22,8,'#4ec36b','#1b1b2f',3);tt('NEW!',0,78,14)}else tt('+'+q.xg+' XP'+(q.bn?' ★':''),0,78,15,'#ffd93b');if(q.bn)tt(q.nw?'+'+q.cg+' coins':q.bn==2?'JACKPOT x3':'BONUS x1.5',0,95,11,'#7dff8a')}
+else{rr(-78,-102,156,204,16,'#2b2f4a',c,q.r=='u'?7:5);tt((EXC.includes(q.k)?'\u2605 ':'')+RAR[q.r].n,0,-84,q.r=='u'||EXC.includes(q.k)?11:14,c);X.drawImage(IM[sk(q.k)+'_regular'],-56,-72,112,112);tt(U[q.k].n,0,58,15);if(q.nw){rr(-40,66,80,22,8,'#4ec36b','#1b1b2f',3);tt('NEW!',0,78,14)}else tt('+'+q.xg+' XP'+(q.bn?' ★':''),0,78,15,'#ffd93b');if(q.bn)tt(q.nw?'+'+q.cg+' coins':q.bn==2?'JACKPOT x3':'BONUS x1.5',0,95,11,'#7dff8a')}
 X.restore();
 }
 const opened=res.filter(q=>q).length;
@@ -751,8 +789,9 @@ function upgrade(k){const c=S.lv[k]*200;if(S.lv[k]>=10||S.xp<c){snd(120,.1,'sawt
 function evolve(k){const c=U[k].cost*10;if(S.ev[k]||S.lv[k]<6||S.coins<c){snd(120,.1,'sawtooth');return}S.coins-=c;S.ev[k]=1;ach('evo');if(Object.keys(S.ev).length>=3)ach('evo3');snd(523,.5,'triangle',.07,1568);fx(W*.7,250,50,'#ffd93b',500,1,6,300);sh=10;sv()}
 function trl(d){return[d.aoe&&'Area attack',d.def&&'-'+(d.def*100|0)+'% damage taken',d.rage&&'Berserk below 50% HP',d.boss&&'BOSS: shockwave',d.range>=150&&'Long range',d.two&&'Heavy swing',d.crit&&(d.crit*100|0)+'% critical',d.slow&&(d.slow*100|0)+'% chance to slow',d.frz&&(d.frz*100|0)+'% chance to freeze',d.shk&&(d.shk*100|0)+'% chance to stun',d.rv&&'Tag Team: survives one deadly hit',d.sv&&(d.sv*100|0)+'% to survive a deadly hit',d.cl&&'Splash hits nearby foes',d.lob&&'Lobs splash shots',d.pb&&'Every '+d.pb+'rd lob is a MEGA NUT',d.pot&&'Drops a pot: area splash',d.bs&&'Rapid fire: '+d.bs+' laser shots per burst',d.rich&&'Rich mark: marked foes drop 2x coins',d.oc&&'Overclock: +'+(d.oc*100|0)+'% damage per hit (max 5)',d.ab&&'3 techniques: Blue pulls, Red blasts, Purple pierces',d.ab&&'Super slow recharge'].filter(Boolean)}
 function upg(t){bg(1,t);vig();hdr(58);tt('UPGRADE FELLAS',W/2+60,34,34);coinsHUD();btn(20,10,110,40,'BACK',()=>scr='title','#e05d5d',20);
-FEL.forEach((k,i)=>{const x=40+i%4*86,y=80+(i/4|0)*86,o=S.own[k];rr(x,y,80,80,12,i==uk?'#ffd93b':'rgba(40,30,70,.9)',rcol(UR[k],t),3);X.globalAlpha=o?1:.3;X.drawImage(IM[sk(k)+'_regular'],x+8,y+3,64,64);X.globalAlpha=1;if(!o)tt('?',x+40,y+42,34);else{tt('Lv'+S.lv[k],x+40,y+73,12);if(S.ev[k])tt('\u2605',x+66,y+14,16,'#ffd93b')}ui.push([x,y,80,80,()=>{uk=i}])});
-const k=FEL[uk],o=S.own[k],d=U[k],l=S.lv[k];rr(385,64,535,456,20,'rgba(40,30,70,.93)','#1b1b2f',5);
+const UL=gLay(4,86,86,40,68,22,4);UL.hd.forEach(([n,x,y,c])=>tt(n,x,y+9,14,c,'left'));
+ALLF.forEach((k,i)=>{const x=UL.pos[k][0],y=UL.pos[k][1],o=S.own[k];rr(x,y,80,80,12,i==uk?'#ffd93b':'rgba(40,30,70,.9)',rcol(UR[k],t),3);X.globalAlpha=o?1:.3;X.drawImage(IM[sk(k)+'_regular'],x+8,y+3,64,64);X.globalAlpha=1;if(!o)tt('?',x+40,y+42,34);else{tt('Lv'+S.lv[k],x+40,y+73,12);if(S.ev[k])tt('\u2605',x+66,y+14,16,'#ffd93b')}ui.push([x,y,80,80,()=>{uk=i}])});
+const k=ALLF[uk],o=S.own[k],d=U[k],l=S.lv[k];rr(385,64,535,456,20,'rgba(40,30,70,.93)','#1b1b2f',5);
 if(!o){tt('???',650,200,70);tt('Unlock at the Fella Machine',650,290,22);return}
 const[h1,d1]=fm(k),nb=l<10?(1+.1*l)/(1+.1*(l-1)):1,nx2=v=>l<10?'  \u25B6  '+(v*nb|0):'',nxf=v=>l<10?'  \u25B6  '+n1(v*nb):'';
 X.drawImage(IM[sk(k)+'_regular'],400,80,170,170);tt(d.n,590,106,d.n.length>14?26:30,'#fff','left');tt(RL[k],590,138,16,rcol(UR[k],t),'left');if(S.ev[k])tt('\u2605 TRUE FORM',760,138,16,'#ffd93b','left');tt('Level '+l+(l>=10?' MAX':''),590,172,22,'#ffd93b','left');
@@ -761,11 +800,12 @@ tt('Speed '+d.spd+'    Range '+d.range+'    Cost '+d.cost+'    Cooldown '+d.cd+'
 wrap('Traits: '+(trl(d).join(', ')||'none'),52).slice(0,2).forEach((q,i)=>tt(q,410,378+i*20,14,'#7fe3ff','left'));
 const c=l*200,ec=d.cost*10;btn(410,424,240,56,l>=10?'MAX LEVEL':'LEVEL UP  '+c+' XP',()=>upgrade(k),l<10&&S.xp>=c?'#4ec36b':'#7a7f99',17);
 btn(664,424,240,56,S.ev[k]?'EVOLVED \u2605':'EVOLVE  '+ec+' coins',()=>evolve(k),!S.ev[k]&&l>=6&&S.coins>=ec?'#e8a21c':'#7a7f99',16);tt(S.ev[k]?'True Form: HP +40%, damage +30%, cooldown -15%':'True Form (Lv 6+): HP +40%, damage +30%, cooldown -15%',410,500,13,'#ffe9a0','left')}
-const DS={chef:'Serves a piping hot pot straight onto the enemy. The splash hurts the whole crowd and often leaves them dizzy.',et:'Phones home, then fires a rapid burst of tiny lasers. Weak per shot, deadly in a stream.',thief:'Sticky fingers. Every hit marks a foe as Rich, so you earn double coins when it goes down.',robot:'Beep boop. Armored plating and a plasma cannon that Overclocks, hitting harder with every shot until knocked back.',sorc:'The strongest fella alive. Casts Blue to pull and hold foes, Red to blast them away, then Hollow Purple to erase the lane. Very slow to recharge.',smart:'A walking encyclopedia. Slow and sturdy, he is a great frontline tank.',cool:'Too cool to care. Fast on his feet with a knack for critical hits, but he folds if you look at him funny.',sword:'A wandering swordsman. His wide slash cuts through whole crowds of enemies at once.',armor:'Tough as nails. Heavy armor blocks 30% of all damage, he can sometimes survive a deadly hit.',flaser:'Shoots from far away and pins enemies down so they slow to a crawl. Keep him behind a tank.',fcrazy:'A headband-wearing blur. Lightning fast. Lands critical hits and goes berserk when hurt.',ftall:'Everyone calls him Grunkle. Slow, huge, and his battle scream can freeze enemies solid.',blue:'An angry blue blob. Weak alone, dangerous in a mob.',bluek:'A huge Blue brute. Slow but strong. Take him down from range.',nice:'Does NOT play nice. Fires an eye laser from far away that can slow your fellas.',evil:'Pure evil with a surprisingly big health bar. Slow and strong.',insane:'Totally unhinged. Sprints in screaming, lands critical hits and goes berserk below half health.',tall:'The boss of bosses. His arrival sends a shockwave that shoves your fellas back. His slam hits everyone in range.',frog:'A twitchy swamp hopper. Leaps in fast and zaps your fellas with static, sometimes stunning them.',hammer:'A very serious little guy with a very serious hammer. Winds up slowly, then BONK! The smash splashes onto nearby foes and can leave them dizzy.',goober:'Part nut, part cannon. Lobs peanut bombs from way back that splash whole crowds and gum them up with peanut butter. Every third lob is a MEGA NUT.',rnb:'Two best friends, one fight. Blue bounces in for a big area slam, and if one falls the other steps in.',allef:'A little blue guy with big plans. Fast and flimsy, shows up in droves.',emo:'Nobody understands him, or his knife. Hits hard and often crits.',fella:'Really does not want you here. His yell hits everyone in front of him.',longboy:'Mostly legs. Kicks from further away than you would expect.'},RL={chef:'Pot Dropper',et:'Laser Gunner',thief:'Pickpocket',robot:'Mech',sorc:'Sorcerer',allef:'Swarm',emo:'Slasher',fella:'Shouter',longboy:'Kicker',smart:'Tank',cool:'Rusher',sword:'Area Fighter',armor:'Heavy Bruiser',flaser:'Gunner',fcrazy:'Speedster',ftall:'Giant',blue:'Blue Grunt',bluek:'Blue Mini Boss',nice:'Ranged',evil:'Heavy',insane:'Berserker',tall:'BOSS',frog:'Stunner',rnb:'Tag Team',hammer:'Smasher',goober:'Artillery'},IFE=FEL,IEN=['blue','bluek','nice','evil','insane','tall','frog','rnb','allef','emo','fella','longboy'];let it=0,ix=0;
+const DS={chef:'Serves a piping hot pot straight onto the enemy. The splash hurts the whole crowd and often leaves them dizzy.',et:'Phones home, then fires a rapid burst of tiny lasers. Weak per shot, deadly in a stream.',thief:'Sticky fingers. Every hit marks a foe as Rich, so you earn double coins when it goes down.',robot:'Beep boop. Armored plating and a plasma cannon that Overclocks, hitting harder with every shot until knocked back.',sorc:'The strongest fella alive. Casts Blue to pull and hold foes, Red to blast them away, then Hollow Purple to erase the lane. Very slow to recharge.',smart:'A walking encyclopedia. Slow and sturdy, he is a great frontline tank.',cool:'Too cool to care. Fast on his feet with a knack for critical hits, but he folds if you look at him funny.',sword:'A wandering swordsman. His wide slash cuts through whole crowds of enemies at once.',armor:'Tough as nails. Heavy armor blocks 30% of all damage, he can sometimes survive a deadly hit.',flaser:'Shoots from far away and pins enemies down so they slow to a crawl. Keep him behind a tank.',fcrazy:'A headband-wearing blur. Lightning fast. Lands critical hits and goes berserk when hurt.',ftall:'Everyone calls him Grunkle. Slow, huge, and his battle scream can freeze enemies solid.',blue:'An angry blue blob. Weak alone, dangerous in a mob.',bluek:'A huge Blue brute. Slow but strong. Take him down from range.',nice:'Does NOT play nice. Fires an eye laser from far away that can slow your fellas.',evil:'Pure evil with a surprisingly big health bar. Slow and strong.',insane:'Totally unhinged. Sprints in screaming, lands critical hits and goes berserk below half health.',tall:'The boss of bosses. His arrival sends a shockwave that shoves your fellas back. His slam hits everyone in range.',frog:'A twitchy swamp hopper. Leaps in fast and zaps your fellas with static, sometimes stunning them.',hammer:'A very serious little guy with a very serious hammer. Winds up slowly, then BONK! The smash splashes onto nearby foes and can leave them dizzy.',goober:'Part nut, part cannon. Lobs peanut bombs from way back that splash whole crowds and gum them up with peanut butter. Every third lob is a MEGA NUT.',rnb:'Two best friends, one fight. Blue bounces in for a big area slam, and if one falls the other steps in.',allef:'A little blue guy with big plans. Fast and flimsy, shows up in droves.',emo:'Nobody understands him, or his knife. Hits hard and often crits.',fella:'Really does not want you here. His yell hits everyone in front of him.',longboy:'Mostly legs. Kicks from further away than you would expect.'},RL={chef:'Pot Dropper',et:'Laser Gunner',thief:'Pickpocket',robot:'Mech',sorc:'Sorcerer',allef:'Swarm',emo:'Slasher',fella:'Shouter',longboy:'Kicker',smart:'Tank',cool:'Rusher',sword:'Area Fighter',armor:'Heavy Bruiser',flaser:'Gunner',fcrazy:'Speedster',ftall:'Giant',blue:'Blue Grunt',bluek:'Blue Mini Boss',nice:'Ranged',evil:'Heavy',insane:'Berserker',tall:'BOSS',frog:'Stunner',rnb:'Tag Team',hammer:'Smasher',goober:'Artillery'},IFE=ALLF,IEN=['blue','bluek','nice','evil','insane','tall','frog','rnb','allef','emo','fella','longboy'];let it=0,ix=0;
 const wrap=(s,n)=>{const o=[];let l='';for(const w of s.split(' ')){if((l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}o.push(l);return o};
 function idx(t){bg(2,t);hdr(58);const L=it?IEN:IFE,un=k=>it?S.seen[k]:S.own[k],tot=IFE.filter(k=>S.own[k]).length+IEN.filter(k=>S.seen[k]).length;tt(`FELLA INDEX ${tot}/${IFE.length+IEN.length}`,W/2+60,36,34);btn(20,10,110,40,'BACK',()=>scr='title','#e05d5d',20);
 btn(40,64,160,40,'FELLAS',()=>{it=0;ix=0},it?'#7a7f99':'#4ec36b',18);btn(206,64,160,40,'ENEMIES',()=>{it=1;ix=0},it?'#e05d5d':'#7a7f99',18);
-L.forEach((k,i)=>{const c=4,z=80,x=40+i%c*(z+4),y=118+(i/c|0)*(z+8),o=un(k);rr(x,y,z,z,14,i==ix?'#ffd93b':'rgba(40,30,70,.9)','#1b1b2f',4);X.globalAlpha=o?1:.3;X.drawImage(IM[sk(k)+'_regular'],x+8,y+8,z-16,z-16);X.globalAlpha=1;if(!o)tt('?',x+z/2,y+z/2+2,z*.4);ui.push([x,y,z,z,()=>{ix=i}])});
+const IL=gLay(4,74,78,40,112,20,6);if(!it)IL.hd.forEach(([n,x,y,c])=>tt(n,x,y+8,14,c,'left'));
+L.forEach((k,i)=>{const c=5,z=70,lp=it?null:IL.pos[k],x=lp?lp[0]:40+i%c*(z+4),y=lp?lp[1]:118+(i/c|0)*(z+8),o=un(k);rr(x,y,z,z,14,i==ix?'#ffd93b':'rgba(40,30,70,.9)','#1b1b2f',4);X.globalAlpha=o?1:.3;X.drawImage(IM[sk(k)+'_regular'],x+8,y+8,z-16,z-16);X.globalAlpha=1;if(!o)tt('?',x+z/2,y+z/2+2,z*.4);ui.push([x,y,z,z,()=>{ix=i}])});
 ix=$.min(ix,L.length-1);const k=L[ix],o=un(k),d=U[k],l=S.lv[k]||1,m=it?1:1+.1*(l-1);rr(385,64,535,456,20,'rgba(40,30,70,.93)','#1b1b2f',5);
 if(!o){tt('???',650,200,70);tt(it?'Meet this enemy in battle':'Unlock at the Fella Machine',650,290,22);vig();return}
 X.drawImage(IM[sk(k)+'_regular'],400,84,190,190);tt(d.n,600,112,d.n.length>14?26:32,'#fff','left');rr(600,136,180,30,15,it?'#e05d5d':'#4ec36b','#1b1b2f',3);tt(RL[k],690,152,16);wrap(DS[k],33).slice(0,6).forEach((s,i)=>tt(s,600,190+i*20,14,'#fff','left'));
@@ -773,15 +813,16 @@ const bar=(a,v,mx,y,s)=>{tt(a,410,y,16,'#fff','left');rr(500,y-8,220,16,8,'#222'
 bar('HP',d.hp*m,1500,308,d.hp*m|0);bar('Damage',d.dmg*m,40,334,n1(d.dmg*m)+(d.bs?' x'+d.bs:''));bar('DPS',dpsOf(d,m),40,360,n1(dpsOf(d,m))+'/s');bar('Speed',d.spd,65,386,d.spd);bar('Range',d.range,190,412,d.range);
 const tr=trl(d);
 tt(it?`Reward ${d.rw} XP     Defeated: ${S.kc[k]|0}`:`Cost ${d.cost}    Cooldown ${d.cd}s    Level ${l}    Deployed: ${S.dp[k]|0}`,410,448,16,'#fff','left');wrap('Traits: '+(tr.join(', ')||'none'),56).slice(0,2).forEach((q,i)=>tt(q,410,476+i*22,14,'#7fe3ff','left'));vig()}
-function loPos(i){return[46+(i%7)*124,184+(i/7|0)*92,118,88]}
+function loPos(i){let g=0,j=i;while(g<GB.length-1&&j>=GB[g].pool.length){j-=GB[g].pool.length;g++}return[46+j*124,194+g*92,118,76]}
 function lo(t){bg(1,t);vig();hdr(74);tt('LOADOUT',W/2,30,36);tt('Pick up to 6 fellas for battle. Tap to add or remove.',W/2,60,15);coinsHUD();btn(20,10,110,40,'DONE',()=>{sv();scr=lback},'#4ec36b',20);
 for(let i=0;i<6;i++){const x=30+i*148,y=78,k=S.lo[i];rr(x,y,138,100,16,k?'rgba(40,30,70,.92)':'rgba(40,30,70,.45)','#1b1b2f',4);
-if(k){const d=U[k];X.drawImage(IM[sk(k)+'_regular'],x+39,y+4,60,60);tt(d.n,x+69,y+72,d.n.length>14?10:12);tt(d.cost+'',x+69,y+88,14,'#ffd93b');if(S.ev[k])tt('\u2605',x+120,y+16,18,'#ffd93b');ui.push([x,y,138,100,()=>{lsel=FEL.indexOf(k);if(S.lo.length>1){S.lo.splice(i,1);ach('lo');sv()}else snd(120,.1,'sawtooth')}])}
+if(k){const d=U[k];X.drawImage(IM[sk(k)+'_regular'],x+39,y+4,60,60);tt(d.n,x+69,y+72,d.n.length>14?10:12);tt(d.cost+'',x+69,y+88,14,'#ffd93b');if(S.ev[k])tt('\u2605',x+120,y+16,18,'#ffd93b');ui.push([x,y,138,100,()=>{lsel=ALLF.indexOf(k);if(S.lo.length>1){S.lo.splice(i,1);ach('lo');sv()}else snd(120,.1,'sawtooth')}])}
 else tt('+',x+69,y+50,44,'rgba(255,255,255,.35)');tt((i+1)+'',x+14,y+14,14)}
-FEL.forEach((k,i)=>{const[x,y,w,h]=loPos(i),o=S.own[k],e=S.lo.includes(k),d=U[k];rr(x,y,w,h,12,e?'#ffd93b':o?'rgba(40,30,70,.92)':'rgba(40,30,70,.5)',i==lsel?'#fff':rcol(UR[k],t),3);X.globalAlpha=o?(e?.55:1):.3;X.drawImage(IM[sk(k)+'_regular'],x+31,y+3,56,56);X.globalAlpha=1;
-if(o){tt(d.n,x+w/2,y+68,d.n.length>14?10:12,'#fff');tt(d.cost+'',x+w/2,y+82,13,e?'#fff':'#ffd93b');if(e)tt('\u2714',x+104,y+14,20,'#4ec36b')}else tt('?',x+w/2,y+36,40);
+GB.forEach((g,gi)=>tt(g.n,46,185+gi*92,13,g.gl,'left'));
+ALLF.forEach((k,i)=>{const[x,y,w,h]=loPos(i),o=S.own[k],e=S.lo.includes(k),d=U[k];rr(x,y,w,h,12,e?'#ffd93b':o?'rgba(40,30,70,.92)':'rgba(40,30,70,.5)',i==lsel?'#fff':rcol(UR[k],t),3);X.globalAlpha=o?(e?.55:1):.3;X.drawImage(IM[sk(k)+'_regular'],x+w/2-28,y+1,56,56);X.globalAlpha=1;
+if(o){tt(d.n,x+w/2,y+60,d.n.length>14?10:12,'#fff');tt(d.cost+'',x+w/2,y+71,12,e?'#fff':'#ffd93b');if(e)tt('\u2714',x+w-14,y+14,20,'#4ec36b');if(EXC.includes(k))tt('\u2605',x+12,y+14,14,'#ffd93b')}else tt('?',x+w/2,y+36,40);
 ui.push([x,y,w,h,()=>{lsel=i;if(!o){snd(120,.1,'sawtooth');return}const j=S.lo.indexOf(k);if(j>=0){if(S.lo.length>1)S.lo.splice(j,1);else{snd(120,.1,'sawtooth');return}}else if(S.lo.length<6)S.lo.push(k);else{snd(120,.1,'sawtooth');if(!TS.length)TS.push({s:'Loadout full',d:'Remove a fella first',t:0,i:'\u26A0'});return}ach('lo');sv()}])});
-const k=FEL[lsel],o=S.own[k],d=U[k],[hm,dm]=fm(k);rr(22,376,916,146,18,'rgba(0,0,0,.35)');rr(22,372,916,150,18,'rgba(40,30,70,.94)','#1b1b2f',5);
+const k=ALLF[lsel],o=S.own[k],d=U[k],[hm,dm]=fm(k);rr(22,376,916,146,18,'rgba(0,0,0,.35)');rr(22,372,916,150,18,'rgba(40,30,70,.94)','#1b1b2f',5);
 X.globalAlpha=o?1:.35;X.drawImage(IM[sk(k)+'_regular'],34,382,120,120);X.globalAlpha=1;
 if(!o){tt('???',200,420,40,'#fff','left');tt('Unlock at the Fella Machine',200,470,20,'#fff','left')}
 else{tt(d.n+(S.ev[k]?' \u2605':''),170,398,26,'#fff','left');tt('Lv '+S.lv[k],560,398,20,'#ffd93b','left');tt('HP '+(d.hp*hm|0)+'    DMG '+n1(d.dmg*dm)+(d.bs?' x'+d.bs:'')+(d.aoe?' (area)':'')+'    DPS '+n1(dpsOf(d,dm)),170,430,17,'#fff','left');tt('Range '+d.range+'    Speed '+d.spd+'    Cost '+d.cost+'    Cooldown '+d.cd+'s',170,456,16,'#fff','left');wrap(trl(d).join(' \u2022 ')||'No special traits',70).slice(0,2).forEach((q,i)=>tt(q,170,486+i*20,14,'#7fe3ff','left'))}}
@@ -796,7 +837,16 @@ rr(20,452,590,76,16,'rgba(40,30,70,.92)','#1b1b2f',4);tt('Treasure bonuses',36,4
 CTY.forEach((q,i)=>{const x=630,y=70+i*108,own=q[0]=='blast'||S.cu[q[0]],on=S.ct==q[0];rr(x,y,310,100,16,on?'rgba(50,90,60,.95)':'rgba(40,30,70,.92)',on?'#7dff8a':'#1b1b2f',4);tt(q[1],x+14,y+20,19,'#fff','left');wrap(q[2],26).forEach((l,j)=>tt(l,x+14,y+44+j*18,13,'#7fe3ff','left'));
 if(on)tt('EQUIPPED',x+296,y+80,16,'#7dff8a','right');else btn(x+180,y+60,120,34,own?'EQUIP':q[3]+' coins',()=>pickCt(q[0]),own||S.coins>=q[3]?'#4ec36b':'#7a7f99',own?16:14)});
 rr(630,394,310,134,16,'rgba(40,30,70,.92)','#1b1b2f',4);tt('TREASURES '+Object.keys(S.tre).length+'/10',786,412,17,'#ffd93b');TRE.forEach((q,i)=>{const x=642+(i%5)*58,y=428+(i/5|0)*50,g=S.tre[i];rr(x,y,46,42,10,g?'#ffd93b':'#3a3f5c','#1b1b2f',3);tt(g?'🏆':'?',x+23,y+22,g?22:20,g?'#fff':'#889')})}
-let ap=0;function achs(t){bg(0,t);hdr(54);btn(830,8,110,40,'PAGE '+(ap+1)+'/'+$.ceil(AC.length/36),()=>{ap=(ap+1)%$.ceil(AC.length/36)},'#6b7bd6',16);const n=AC.filter(a=>S.ach[a[0]]).length;tt(`ACHIEVEMENTS ${n}/${AC.length}`,W/2+40,32,34);AC.slice(ap*36,ap*36+36).forEach((a,i)=>{const x=14+(i/12|0)*316,y=62+(i%12)*39,u=S.ach[a[0]];rr(x,y,306,35,10,u?'#ffe27a':'#d8dbe6','#1b1b2f',3);X.beginPath();X.arc(x+18,y+17,12,0,6.3);X.fillStyle=u?'#ffb300':'#9aa';X.fill();X.stroke();tt(u?'★':'?',x+18,y+18,14);X.textAlign='left';X.fillStyle='#1b1b2f';X.font='800 13px Verdana,sans-serif';X.fillText(a[1],x+38,y+12);X.font='10px Verdana,sans-serif';X.fillText(a[2],x+38,y+26)});btn(20,10,110,40,'BACK',()=>scr='title','#e05d5d',20)}
+let ap=0,atab=0;
+const ACC=[['BATTLE',['first','k50','k250','k1000','boss','evil','blue','big','cannon','sv','frz','five','bat25','flaw','speed','swarm','rich']],['STAGES',['w1','w2','w3','w4','w5','w6','w7','w8','w9','w10']],['FELLAS',['smart','cool','sword','et','chef','thief','robot','sorc','purple5','blue4']],['MACHINE',['gacha','spin10','uber','own','col','newall']],['PROGRESS',['pow','pow10','evo','evo3','lo','lab','tre','dep100','all']]];
+function achList(i){if(i==0)return AC;const ids=ACC[i-1][1];return ids.map(id=>AC.find(a=>a[0]==id)).filter(Boolean)}
+function achs(t){bg(0,t);hdr(54);const n=AC.filter(a=>S.ach[a[0]]).length;tt(`TROPHIES ${n}/${AC.length}`,W/2,22,28);rr(W/2-140,40,280,8,4,'rgba(0,0,0,.5)');rr(W/2-140,40,280*n/AC.length,8,4,'#ffd93b');
+btn(20,10,110,40,'BACK',()=>scr='title','#e05d5d',20);
+const tabs=['ALL'].concat(ACC.map(q=>q[0]));
+tabs.forEach((nm,i)=>{const L=achList(i),dn=L.filter(a=>S.ach[a[0]]).length;btn(14+i*152,60,148,34,nm+' '+dn+'/'+L.length,()=>{atab=i;ap=0},i==atab?'#e8a21c':dn==L.length?'#4ec36b':'#6b7bd6',13)});
+const L=achList(atab),pg=$.ceil(L.length/33);if(ap>=pg)ap=0;
+if(pg>1)btn(830,10,110,40,'PAGE '+(ap+1)+'/'+pg,()=>{ap=(ap+1)%pg},'#6b7bd6',16);
+L.slice(ap*33,ap*33+33).forEach((a,i)=>{const x=14+(i/11|0)*316,y=104+(i%11)*38,u=S.ach[a[0]];rr(x,y,306,34,10,u?'#ffe27a':'#d8dbe6','#1b1b2f',3);X.beginPath();X.arc(x+18,y+17,12,0,6.3);X.fillStyle=u?'#ffb300':'#9aa';X.fill();X.stroke();tt(u?'\u2605':'?',x+18,y+18,14);X.textAlign='left';X.fillStyle='#1b1b2f';X.font='800 13px Verdana,sans-serif';X.fillText(a[1],x+38,y+12);X.font='10px Verdana,sans-serif';X.fillText(a[2],x+38,y+26)})}
 
 // ===================== TUTORIAL =====================
 if(S.tut===undefined)S.tut=(S.st.p>0||S.cl>0||Object.keys(S.own).length>1||(S.sp|0)>0)?99:0;
@@ -900,6 +950,11 @@ u_armor:['ab',["Armored Guy takes 30% less damage.","He also has a 30% chance to
 u_ftall:['ab',["Grunkle is a slow giant with an AREA swing and a 25% chance to FREEZE enemies.","He costs a lot and takes a long time to get ready again, so deploy him wisely."],()=>ub(fr('ftall'))],
 u_hammer:['ab',["Hammer Fella smashes, splashing onto nearby enemies, with a 30% chance to leave them DIZZY.","Dizzy enemies cannot fight back for a moment."],()=>ub(fr('hammer'))],
 u_goober:['ab',["Goobernut LOBS nuts over the front line and the splash hits groups from very long range.","He can SLOW enemies, and every third shot is a MEGA NUT!"],()=>ub(fr('goober'))],
+u_thief:['ab',["Thief Fella marks every enemy he hits as RICH.","Defeat a Rich enemy and you earn DOUBLE coins!"],()=>ub(fr('thief'))],
+u_chef:['ab',["Chef Guy drops a piping hot POT on the enemy. The splash hurts the whole crowd.","Pots often leave enemies DIZZY, so they cannot fight back for a moment."],()=>ub(fr('chef'))],
+u_et:['ab',["ET Person fires a rapid burst of 6 tiny lasers from long range.","Each shot is weak, but together they add up fast. Keep him behind your front line."],()=>ub(fr('et'))],
+u_robot:['ab',["Robot Guy takes 20% less damage and OVERCLOCKS: every shot he fires hits harder, up to 5 times.","The bonus is lost if he gets knocked back, so keep him protected."],()=>ub(fr('robot'))],
+u_sorc:['ab',["The Blindfolded Sorcerer cycles through 3 techniques: BLUE pulls and holds enemies, RED blasts a target away.","Then HOLLOW PURPLE pierces the whole lane! He recharges very slowly, so save him for a big push."],()=>ub(fr('sorc'))],
 c_freeze:['cn',["Your Freeze Cannon FREEZES every enemy for 3.5 seconds and chips their base.","Perfect for panic moments, or to let your army catch up."],()=>[812,448,124,86]],
 c_wave:['cn',["The Wave Cannon deals HUGE damage to the front two thirds of the field.","It does not hurt the enemy base, so use it on big crowds and bosses."],()=>[812,448,124,86]],
 evo:['ev',["Level 6 reached! This fella can EVOLVE into its TRUE FORM.","You get +40% HP, +30% damage and 15% faster cooldown, and evolved fellas glow gold in battle. Tap EVOLVE!"],()=>scr=='up'?[664,424,240,56]:null],
