@@ -71,7 +71,7 @@ const sk=t=>U[t].sp||t,SK=u=>U[u.t].sp||u.t;
 // walk style: [steps/s, sway, hop, lean, squash]
 // BALANCE PASS: units & enemies have 40% less health, flatter stage scaling, tweaked costs
 Object.assign(U,{
-chef:{n:'Chef Guy',cost:160,cd:13,hp:260,dmg:24,spd:24,range:130,ac:2.2,sz:104,kb:3,pot:1,pr:88,shk:.8,dz:1,ft:.91,ht:.2,fs:[[0,'charge'],[.55,'charge2'],[1.05,'attack'],[1.6,'regular']]},
+chef:{n:'Chef Guy',cost:160,cd:13,hp:190,dmg:24,spd:24,range:130,ac:3.75,sz:104,kb:3,pot:1,pr:88,shk:.8,dz:1,ft:.91,ht:-.42,fs:[[0,'charge'],[.55,'charge2'],[1.05,'attack'],[1.6,'regular']]},
 et:{n:'ET Person',cost:130,cd:10,hp:170,dmg:2.8,spd:26,range:165,ac:1.7,sz:100,kb:2,bs:6,bg:.085,fr:6,aw:.72,ft:.94},
 thief:{n:'Thief Fella',cost:110,cd:9,hp:200,dmg:11,spd:42,range:56,ac:1.3,sz:112,kb:2,fr:3,aw:.45,ht:.1,cl:46,rich:1,ft:.99},
 robot:{n:'Robot Guy',cost:150,cd:11,hp:420,dmg:15,spd:22,range:118,ac:1.5,sz:140,kb:3,def:.2,oc:.12,ft:.93},
@@ -304,7 +304,7 @@ if(!u.f&&!pv){money=$.min(wm(wl),money+(u.rich?d.rw*2:d.rw));S.st.k++;bk++;bx+=d
 function tgt(u){const d=U[u.t],dir=u.f?1:-1;let b=null,bd=1e9;for(const o of units){if(o.dead||o.f==u.f)continue;const dx=(o.x-u.x)*dir;if(dx>-20&&dx<bd){bd=dx;b=o}}
 if(b&&bd<=d.range+U[b.t].sz*.2)return b;const e=B[u.f?1:0];return $.abs(e.x-u.x)<=d.range+38?e:null}
 function updU(u,dt){const d=U[u.t],dir=u.f?1:-1;if(u.dead){u.dt+=dt;return}if(res)return;if(u.pt>0){u.pt-=dt;u.x+=(u.pull-u.x)*$.min(1,dt*10)}
-if(u.slow>0)u.slow-=dt;else u.pb=0;if(u.frz>0){u.frz-=dt;if(u.frz<=0)u.fzy=0;return}const sm=u.slow>0?.5:1;u.ph+=dt*sm;
+if(u.slow>0)u.slow-=dt;else u.pb=0;if(u.frz>0){u.frz-=dt*(!u.f&&U[u.t].sr?2:1);if(u.frz<=0)u.fzy=0;return}const sm=u.slow>0?.5:1;u.ph+=dt*sm;
 if(u.st=='kb'){u.tm-=dt;const q=u.tm/u.dur;u.x-=dir*(u.pw||260)*q*dt;u.y=-$.sin($.PI*(1-q))*45;if(u.tm<=0){u.st='walk';u.y=0}return}
 if(d.unc&&uncHook(u,d,dt))return;if(u.st=='walk'){const t=tgt(u);if(t){u.st='atk';u.tm=0;u.hd=0}else{u.x+=dir*d.spd*sm*(d.rage&&u.hp<u.max/2?1.7:1)*dt;const sn=$.sin(u.ph*WK[d.sp||u.t][0]*6.283);if(sn*u.lp<0)fx(u.x-dir*12,G+u.z+4,3,'rgba(210,200,180,.8)',45,.45,4,-30,'d');u.lp=sn||1}return}
 u.tm+=dt*sm*(d.rage&&u.hp<u.max/2?1.5:1);if(d.ab){abU(u,d);return}if(d.bs){const w0=d.ac*.4;while(u.hd<d.bs&&u.tm>=w0+u.hd*d.bg){u.hd++;u.ai++;const t=tgt(u);if(t)hitfx(u,t)}}else if(!u.hd&&u.tm>=d.ac*.4+(d.ht!==undefined?d.ht:d.two?.18:0)){u.hd=1;u.ai++;const t=tgt(u);if(t)hitfx(u,t)}
@@ -416,7 +416,7 @@ img=SK(u)+'_'+p}
 else if(d.ab&&u.st!='kb'){const a=d.ab[u.cur>=0?u.cur:0],q=$.min(1,u.tm/a.w);if(u.st=='atk'&&u.tm<a.w){img=SK(u)+'_charge';rot=-.1*q;oy-=5*q;if(u.cur==2)ox=$.sin(u.tm*55)*1.8}else{img=SK(u)+'_regular';if(u.st=='atk'){const e=$.max(0,1-(u.tm-a.w)/.4);ox=14*e*dir;rot=.12*e}}}else{const w=d.ac*.4;let p='regular';if(u.st=='kb')p='hit';else{if(u.tm<w){p='charge';rot=-.14*u.tm/w;ox=-6*u.tm/w*dir;sy=1-.06*u.tm/w}else if(d.fr){if(u.tm<w+d.aw){p='attack'+$.min(d.fr,1+((u.tm-w)/d.aw*d.fr|0));ox=4*dir}}else if(d.two&&u.tm<w+.18){p='attack1';oy-=8;rot=-.12}else if(u.tm<w+(d.two?.5:.3)){p=d.two?'attack2':SK(u)=='gunguy'?['attack','attack2','attack3','attack4'][$.min(3,(u.tm-w)/.3*4|0)]:'attack';ox=SK(u)=='gunguy'?-3*dir:14*dir;sx=SK(u)=='gunguy'?1:1.08}}img=SK(u)+'_'+p}
 if(u.st=='kb')rot=(1-u.tm/u.dur)*-.5;if(d.hov&&u.st!='kb')oy-=d.hov+$.sin(tc*3+u.ph)*3;
 X.fillStyle='rgba(0,0,0,.22)';X.beginPath();X.ellipse(u.x,G+u.z+5,s*.3*(1+oy/200),6,0,0,6.3);X.fill();
-for(const gh of(u.t=='cool'&&u.st=='walk'?[24,12,0]:[0])){X.save();X.globalAlpha=gh?.14:1;X.shadowColor=u.fl>0?'#fff':u.rich?'#ffd93b':u.ev?'#ffd93b':u.f?'#3fb6ff':'#ff4d4d';X.shadowBlur=u.fl>0?30:u.ev?16:9;X.translate(u.x+ox-dir*gh,G+u.z+oy+8);X.scale(dir,1);X.rotate(rot);X.scale(sx*(1+u.fl*0)*1,sy);X.drawImage(IM[img],-s/2,-s*(d.ft||.96),s,s);X.restore()}
+for(const gh of(u.t=='cool'&&u.st=='walk'?[24,12,0]:[0])){X.save();X.globalAlpha=gh?.14:1;X.shadowColor=u.fl>0?'#fff':u.rich?'#ffd93b':u.ev?'#ffd93b':u.f?'#3fb6ff':'#ff4d4d';X.shadowBlur=u.fl>0?30:u.ev?16:9;X.translate(u.x+ox-dir*gh,G+u.z+oy+8);X.scale(dir,1);X.rotate(rot);X.scale(sx*(1+u.fl*0)*1,sy);X.drawImage(IM[img]||IM[img.replace(/\d$/,'')]||IM[SK(u)+'_regular'],-s/2,-s*(d.ft||.96),s,s);X.restore()}
 if(d.ab&&u.st=='atk'&&u.cur>=0)orbs(u,d,dir);if(u.frz>0){if(u.fzy==2){for(let i=0;i<3;i++){const an=tc*7+i*2.094;strk(u.x+$.cos(an)*s*.22,G+u.z-s*.98+$.sin(an)*s*.06,7,'#ffd93b','#1b1b2f',2)}}else if(u.fzy==3){for(let i=0;i<3;i++){X.strokeStyle='#4ec3ff';X.lineWidth=3;X.beginPath();X.ellipse(u.x,G+u.z-s*.5,s*.3+i*8,s*.12+i*3,tc*5+i,0,6.3);X.stroke()}}else if(u.fzy){X.strokeStyle='#ffe14a';X.lineWidth=3;X.beginPath();for(let i=0;i<6;i++){const zx=u.x-s*.25+R(0,s*.5),zy=G+u.z-s*.9+i*s*.17;i?X.lineTo(zx,zy):X.moveTo(zx,zy)}X.stroke();tt('⚡',u.x,G+u.z-s-6,20,'#ffe14a')}else rr(u.x-s*.32,G+u.z-s*.9,s*.64,s*.95,10,'rgba(160,225,255,.4)','rgba(255,255,255,.8)',3)}if(u.slow>0&&!(u.frz>0))tt(u.pb?'🥜':'❄',u.x,G+u.z-s-4,18,'#9fe8ff');
 if(u.rich)tt('💰',u.x,G+u.z-s-30,20);if(u.ev)tt('★',u.x,G+u.z-s-14,16,'#ffd93b')}
 function dP(){for(const p of P){const a=p.l/p.m;X.globalAlpha=$.max(0,$.min(1,a*1.5));X.fillStyle=X.strokeStyle=p.c;if(p.t=='L'){X.lineWidth=7*a+2;X.lineCap='round';X.beginPath();X.moveTo(p.x,p.y);X.lineTo(p.x2,p.y2);X.stroke()}else if(p.t=='a'){X.save();X.translate(p.x,p.y);X.scale(p.d,1);X.lineWidth=(p.w||8)*a;X.lineCap='round';X.beginPath();X.arc(0,0,p.r,p.a,p.a+2.4*(1-a));X.stroke();X.restore()}else if(p.t=='w'){X.lineWidth=7*a;X.beginPath();X.ellipse(p.x,p.y,p.r*(1-a)+10,(p.r*(1-a)+10)*.22,0,0,6.3);X.stroke()}else if(p.t=='B'){X.lineCap='round';X.lineWidth=p.w*a;X.beginPath();X.moveTo(p.x,p.y);X.lineTo(p.x2,p.y2);X.stroke();X.lineWidth=p.w*.45*a;X.strokeStyle='#fff';X.stroke()}else if(p.t=='r'){X.fillRect(p.x,p.y,7,9)}else if(p.t=='s'){X.lineWidth=p.r;X.lineCap='round';X.beginPath();X.moveTo(p.x,p.y);X.lineTo(p.x-p.vx*.05,p.y-p.vy*.05);X.stroke()}else if(p.t=='o'){X.lineWidth=5*a;X.beginPath();X.arc(p.x,p.y,16+(1-a)*40,0,6.3);X.stroke()}else{X.beginPath();X.arc(p.x,p.y,p.r*(p.t=='d'?2-a:1),0,6.3);X.fill()}}X.globalAlpha=1}
@@ -1189,6 +1189,8 @@ o.forEach(a=>{const c=a[14];ST.push({n:a[0],sc:a[1],w:a[2]||undefined,nt:a[3]||u
 TRE.push(['Smiley Badge','wr',.5,'Income +0.5/s'],['Red Brick','hp',.03,'Fella HP +3%'],['Uncool Cap','dmg',.03,'Fella damage +3%']);
 AC.push(['w11','Grin and Bear It','Clear Smiley Meadow'],['w12','Seeing Red','Clear Crimson Quarry'],['w13','Uncool No More','Defeat Uncoolguy and beat the game']);ACC[1][1].push('w11','w12','w13');
 NP.length=0;for(let i=0;i<13;i++)NP.push([Math.round(44+i*72.7),i%2?215:300])}
+// stun resistance: bosses and heavy enemies are stunned/frozen for half as long
+const SRE=['bluek','evil','rnb','bigblue','titan','frog'];Object.keys(U).forEach(k=>{if(!U[k].cost&&(U[k].boss||SRE.includes(k)))U[k].sr=1});
 // ===== EXTRA TROPHIES =====
 // Appended at the END of AC so older recovery codes still line up.
 const NA=[
